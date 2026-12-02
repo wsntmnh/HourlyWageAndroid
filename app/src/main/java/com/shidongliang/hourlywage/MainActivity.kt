@@ -1076,7 +1076,7 @@ private fun SettingsDialog(onDismiss: () -> Unit, onMessage: (String) -> Unit) {
                             value = rateText,
                             onValueChange = { text ->
                                 rateText = text.filter { it.isDigit() || it == '.' }.take(8)
-                                rateText.toDoubleOrNull()?.let { Repo.setDefaultRate(it) }
+                                rateText.toDoubleOrNull()?.let { Repo.applyDefaultRate(it) }
                             },
                             singleLine = true,
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
@@ -1093,7 +1093,7 @@ private fun SettingsDialog(onDismiss: () -> Unit, onMessage: (String) -> Unit) {
                                         .clip(RoundedCornerShape(8.dp))
                                         .background(if (on) C.brandSoft else Color.White.copy(alpha = 0.6f))
                                         .border(1.dp, if (on) C.brand.copy(alpha = 0.4f) else Color(0xFFE1E9E4), RoundedCornerShape(8.dp))
-                                        .clickable { Repo.setListDays(days) }
+                                        .clickable { Repo.applyListDays(days) }
                                         .padding(horizontal = 10.dp, vertical = 7.dp)
                                 ) { Text(label, color = if (on) C.brand else C.ink2, fontSize = 12.sp) }
                                 Spacer(Modifier.width(6.dp))
@@ -1124,12 +1124,12 @@ private fun SettingsDialog(onDismiss: () -> Unit, onMessage: (String) -> Unit) {
                                         onMessage("这台设备还没有设置指纹或锁屏密码")
                                     } else {
                                         authenticate(activity, onSuccess = {
-                                            Repo.setLockEnabled(true)
+                                            Repo.applyLockEnabled(true)
                                             onMessage("已开启，下次进入需解锁")
                                         }, onFail = { onMessage("验证未通过，未开启") })
                                     }
                                 } else {
-                                    Repo.setLockEnabled(false)
+                                    Repo.applyLockEnabled(false)
                                 }
                             },
                             colors = SwitchDefaults.colors(checkedTrackColor = C.brand)
