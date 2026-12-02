@@ -59,9 +59,9 @@ object Repo {
         runCatching { snapshotFile(appContext).writeText(encodeBackup().toString()) }
     }
 
-    fun setListDays(days: Int) { listDays = days; save() }
-    fun setDefaultRate(rate: Double) { defaultRate = rate; save() }
-    fun setLockEnabled(enabled: Boolean) { lockEnabled = enabled; save() }
+    fun applyListDays(days: Int) { listDays = days; save() }
+    fun applyDefaultRate(rate: Double) { defaultRate = rate; save() }
+    fun applyLockEnabled(enabled: Boolean) { lockEnabled = enabled; save() }
 
     // MARK: 增删改
 
